@@ -102,7 +102,7 @@ namespace WardogsClicker
             hint.Font = fontHint;
             hint.ForeColor = Theme.Grey;
             hint.Text = "Первые три клавиши управляют кликером.\r\n"
-                + "Четвёртая — что кликер нажимает за тебя: ЛКМ, ПКМ или любая клавиша.\r\n"
+                + "Четвёртую кликер нажимает за тебя (например, ЛКМ).\r\n"
                 + "Esc отменяет выбор, назначить его нельзя.";
             hint.Bounds = new Rectangle(S(20), S(194), S(400), S(42));
             Controls.Add(hint);
