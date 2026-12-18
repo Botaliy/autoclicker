@@ -10,11 +10,11 @@ namespace WardogsClicker
     {
         private static readonly string[] KeyTitles =
         {
-            "Включить / выключить",
+            "Запуск и стоп кликера",
             "Скрыть / показать окошко",
-            "Выход",
-            "Что нажимать",
-            "Включить / выключить"
+            "Закрыть программу",
+            "Кликер нажимает за тебя",
+            "Клавиша словесного режима"
         };
 
         private const int ActionIndex = 3;
@@ -82,7 +82,7 @@ namespace WardogsClicker
             ClientSize = new Size(S(440), S(648));
 
             // ---- клавиши ----
-            AddHeader("Клавиши", 14);
+            AddHeader("Горячие клавиши", 14);
             Label lblVersion = new Label();
             lblVersion.AutoSize = false;
             lblVersion.TextAlign = ContentAlignment.MiddleRight;
@@ -101,9 +101,10 @@ namespace WardogsClicker
             hint.AutoSize = false;
             hint.Font = fontHint;
             hint.ForeColor = Theme.Grey;
-            hint.Text = "Esc отменяет выбор, поэтому на Esc ничего не назначить.\r\n"
-                + "ЛКМ, ПКМ и СКМ можно выбрать только в «Что нажимать».";
-            hint.Bounds = new Rectangle(S(20), S(196), S(400), S(34));
+            hint.Text = "Первые три клавиши управляют кликером.\r\n"
+                + "Четвёртая — что кликер нажимает за тебя: ЛКМ, ПКМ или любая клавиша.\r\n"
+                + "Esc отменяет выбор, назначить его нельзя.";
+            hint.Bounds = new Rectangle(S(20), S(194), S(400), S(42));
             Controls.Add(hint);
 
             // ---- режим ----

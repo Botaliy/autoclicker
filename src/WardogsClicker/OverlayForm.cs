@@ -398,7 +398,7 @@ namespace WardogsClicker
                 Theme.FillRounded(g, bg, voiceRect, S(6));
                 if (on2) Theme.DrawRounded(g, Theme.Pink, voiceRect, S(6), 1f);
                 TextRenderer.DrawText(g, on2 ? VoiceOnText : VoiceOffText(), fontChip, voiceRect,
-                    on2 ? Theme.Pink : (hot ? Theme.Text : Theme.Grey),
+                    on2 || !hot ? Theme.Pink : Theme.Text,
                     Theme.TextFlags | TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             }
 
