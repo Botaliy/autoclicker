@@ -1,0 +1,26 @@
+﻿screen 1024x768, scale 1, exe 86016 bytes
+OK    overlay window appears
+overlay rect: 695,20 309x134
+shot  0-desktop.png (1024x768)
+shot  1-off.png (333x158)
+shot  2-clicking.png (333x158)
+shot  3-off-again.png (333x158)
+OK    F9 hides the overlay
+OK    F9 shows the overlay again
+OK    settings window opens
+shot  4-settings.png (480x711)
+shot  5-desktop-with-settings.png (1024x768)
+OK    overlay appears with custom settings
+shot  6-hold-off.png (339x158)
+shot  7-holding.png (339x158)
+OK    custom exit key closes the app
+----- settings.ini -----
+ToggleKey=117
+HideKey=120
+ExitKey=121
+ActionKey=32
+Mode=Hold
+Sound=0
+CheckUpdates=0
+OK    no error.log
+failed checks: 0
