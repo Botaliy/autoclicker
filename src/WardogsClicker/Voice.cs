@@ -8,7 +8,7 @@ namespace WardogsClicker
     /// <summary>
     /// Словесный режим: пока включён, раз в 4–9 секунд (от конца предыдущей фразы)
     /// проговаривает сгенерированную фразу русским голосом Windows. От кликера не зависит.
-    /// Любая ошибка синтезатора выключает режим до конца сессии и не роняет программу.
+    /// Любая ошибка синтезатора выключает режим и не роняет программу; следующее включение пробует заново.
     /// </summary>
     internal sealed class VoiceSession : IDisposable
     {
@@ -45,6 +45,9 @@ namespace WardogsClicker
         {
             if (disposed) return false;
             if (active) return true;
+            // прошлая попытка не удалась (голос ещё не был установлен, звук отваливался) —
+            // при каждом ручном включении пробуем заново, без перезапуска кликера
+            if (broken) ResetSynth();
             if (!EnsureSynth()) return false;
             generator.Load(); // перечитываем phrases.txt при каждом включении
             active = true;
@@ -66,6 +69,22 @@ namespace WardogsClicker
         {
             if (active) Stop();
             else Start();
+        }
+
+        private void ResetSynth()
+        {
+            broken = false;
+            if (synth == null) return;
+            try
+            {
+                synth.SpeakCompleted -= OnSpeakCompleted;
+                synth.SpeakAsyncCancelAll();
+                synth.Dispose();
+            }
+            catch
+            {
+            }
+            synth = null;
         }
 
         private bool EnsureSynth()
@@ -137,8 +156,9 @@ namespace WardogsClicker
 
         private void OnSpeakCompleted(object sender, SpeakCompletedEventArgs e)
         {
+            // фразу оборвали сами (Stop/SpeakAsyncCancelAll) — это не ошибка, даже если Error заполнен
+            if (e.Cancelled || e.Error is OperationCanceledException) return;
             bool failed = e.Error != null;
-            if (e.Cancelled && !failed) return;
             try
             {
                 if (ui.IsHandleCreated && !ui.IsDisposed)
