@@ -6,15 +6,13 @@
 
 ## Установка
 
-Нажми **Win+R**, вставь строку и нажми Enter:
+1. Скачай **[WardogsClicker.exe](https://github.com/Botaliy/autoclicker/releases/latest/download/WardogsClicker.exe)** (последняя версия со страницы [Releases](https://github.com/Botaliy/autoclicker/releases/latest)).
+2. Положи его куда удобно (например, в отдельную папку) и запусти. Установка не нужна.
+3. Если SmartScreen пишет «Windows защитила компьютер», нажми «Подробнее» → «Выполнить в любом случае» (или в свойствах файла поставь галочку «Разблокировать»).
 
-```
-powershell -c "irm https://raw.githubusercontent.com/Botaliy/autoclicker/main/install.ps1 | iex"
-```
+Ярлык на рабочий стол: правый клик по exe → «Отправить» → «Рабочий стол (создать ярлык)».
 
-Скрипт скачает последнюю версию в `%LOCALAPPDATA%\WardogsClicker`, создаст ярлык «WARDOGS autoclicker» на рабочем столе и в меню Пуск и сразу запустит кликер.
-
-Можно и вручную: скачай `WardogsClicker.exe` со страницы [Releases](https://github.com/Botaliy/autoclicker/releases/latest) и запусти. Если SmartScreen пишет «Windows защитила компьютер», нажми «Подробнее» → «Выполнить в любом случае» (или в свойствах файла поставь галочку «Разблокировать»).
+> Раньше тут была строка для Win+R вида `powershell -c "irm ... | iex"`. Больше её не используй: антивирусы (в том числе Защитник Windows) справедливо считают такую команду вредоносной — так устроены атаки ClickFix, — и блокируют её.
 
 Старый батник больше не нужен.
 
@@ -47,7 +45,7 @@ powershell -c "irm https://raw.githubusercontent.com/Botaliy/autoclicker/main/in
 
 - Если вышла новая версия, в окошке появится кнопка «Обновить до vX.Y.Z»: жми, кликер скачает новую версию и перезапустится.
 - Проверить вручную — пункт «Проверить обновления» в трее.
-- Ещё можно просто снова запустить строку установки.
+- Ещё можно просто скачать exe заново по ссылке из раздела «Установка» и заменить старый.
 
 ## Если что-то не так
 
@@ -64,4 +62,4 @@ powershell -c "irm https://raw.githubusercontent.com/Botaliy/autoclicker/main/in
   - `Settings.cs`, `KeyNames.cs`, `Updater.cs`, `Voice.cs` + `PhraseGenerator.cs` — словесный режим.
 - Сборка (на Windows): `dotnet build src/WardogsClicker/WardogsClicker.csproj -c Release -o out`.
 - Иконка генерируется скриптом `python3 tools/make_icon.py`.
-- CI (`.github/workflows/build.yml`) собирает exe на каждый пуш. Релиз — пуш тега `vX.Y.Z`: CI сам соберёт exe с этой версией и выложит его вместе с `install.ps1` в Releases.
+- CI (`.github/workflows/build.yml`) собирает exe на каждый пуш. Релиз — пуш тега `vX.Y.Z`: CI сам соберёт exe с этой версией и выложит его в Releases.

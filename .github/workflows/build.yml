@@ -35,15 +35,6 @@ jobs:
           if (-not (Test-Path out/WardogsClicker.exe)) { throw 'out/WardogsClicker.exe not found' }
           Get-Item out/WardogsClicker.exe | Format-List Name, Length, VersionInfo
 
-      - name: Check install.ps1 syntax
-        shell: pwsh
-        run: |
-          $tokens = $null; $errors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path install.ps1).Path, [ref]$tokens, [ref]$errors) | Out-Null
-          if ($errors.Count -gt 0) { $errors | ForEach-Object { Write-Host $_ }; throw 'install.ps1 has syntax errors' }
-          $bad = Select-String -Path install.ps1 -Pattern '[^\x00-\x7F]'
-          if ($bad) { $bad | ForEach-Object { Write-Host $_ }; throw 'install.ps1 must be ASCII only' }
-
       - uses: actions/upload-artifact@v4
         with:
           name: WardogsClicker-${{ steps.ver.outputs.version }}
@@ -89,4 +80,4 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$env:GITHUB_REF_NAME" out/WardogsClicker.exe install.ps1 --repo "$env:GITHUB_REPOSITORY" --title "$env:GITHUB_REF_NAME" --generate-notes
+        run: gh release create "$env:GITHUB_REF_NAME" out/WardogsClicker.exe --repo "$env:GITHUB_REPOSITORY" --title "$env:GITHUB_REF_NAME" --generate-notes
